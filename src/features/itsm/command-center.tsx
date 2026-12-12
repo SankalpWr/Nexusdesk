@@ -147,6 +147,8 @@ export function CommandCenter({ threadId }: { threadId?: string }) {
     setThinking(true);
     setResponse("");
     setStage("idle");
+    setEdited("");
+    setModify(false);
     log("Supervisor Agent received: " + text);
     if (mode === "live") {
       if (!user) {

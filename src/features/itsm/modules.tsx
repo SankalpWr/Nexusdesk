@@ -225,7 +225,8 @@ export function Incidents() {
             onSubmit={(e) => {
               e.preventDefault();
               if (!title.trim()) return;
-              const id = "INC-" + (1 + Math.max(...incidents.map((x) => Number(x.id.slice(4)) || 0)));
+              const id =
+                "INC-" + (1 + Math.max(...incidents.map((x) => Number(x.id.slice(4)) || 0)));
               setIncidents((a) => [
                 {
                   id,
@@ -1504,15 +1505,16 @@ export function RecordsPage({ kind }: { kind: string }) {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              const r = config.headers.map((_, i) =>
+              // Defaults go by column name: each record type orders its columns differently.
+              const r = config.headers.map((h, i) =>
                 i === 0 && kind !== "users" && kind !== "skills"
                   ? "NEW-" + Date.now().toString().slice(-4)
                   : i === (kind === "users" || kind === "skills" ? 0 : 1)
                     ? title
-                    : i === 2
-                      ? "Unassigned"
-                      : i === 3
-                        ? "Pending"
+                    : h === "Status"
+                      ? "Pending"
+                      : /Assigned|Owner/.test(h)
+                        ? "Unassigned"
                         : "—",
               );
               setRows((a) => [r, ...a]);

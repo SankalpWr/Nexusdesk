@@ -57,6 +57,9 @@ export function ITSMProvider({ children }: { children: ReactNode }) {
   const [profileName, setProfileName] = useState("Alex Morgan");
   const [mode, setMode] = useState<"demo" | "live">("demo");
   useEffect(() => {
+    // Without Supabase config the app stays on public demo data instead of crashing.
+    if (!import.meta.env["VITE_SUPABASE_URL"] || !import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"])
+      return;
     const update = async () => {
       const { data } = await supabase.auth.getUser();
       setUser(data.user);
